@@ -1,0 +1,47 @@
+### KỊCH BẢN 1: ADMIN XEM TOÀN BỘ
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "boss_admin",
+  "password": "123456"
+}
+
+> {%
+    client.global.set("admin_token", response.body.accessToken);
+%}
+
+### Gọi API bằng Admin Token
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{admin_token}}
+
+
+### KỊCH BẢN 2: ARTIST XEM DỮ LIỆU CỦA MÌNH
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "picasso",
+  "password": "123456"
+}
+
+> {%
+    client.global.set("artist_token", response.body.accessToken);
+%}
+
+### Gọi API bằng Artist Token
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{artist_token}}
+
+
+### KỊCH BẢN 3: KHÔNG TRUYỀN TOKEN
+GET http://localhost:8080/api/gallery/artworks
+
+
+### KỊCH BẢN 4: ĐĂNG XUẤT VÀ KIỂM TRA REVOKE
+POST http://localhost:8080/api/gallery/auth/logout
+Authorization: Bearer {{artist_token}}
+
+### Gọi lại API bằng Artist Token sau khi đã Logout
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{artist_token}}
